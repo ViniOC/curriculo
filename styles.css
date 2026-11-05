@@ -1,0 +1,199 @@
+:root {
+  --papel: #f3f5fb;
+  --tinta: #141b4d;
+  --suave: #4a5378;
+  --fio: #cdd4ea;
+  --cobalto: #2a3fd6;
+  --verde: #0b7f6d;
+  --ambar: #f2a900;
+  --hoje: 46.2;
+  --total: 49;
+  --coluna: 18rem;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.55 Archivo, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--cobalto); text-underline-offset: .15em; }
+a:hover { color: var(--tinta); }
+:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 2px; }
+
+.topo, .gantt, main, footer {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+.topo { padding-top: clamp(2rem, 6vw, 4.5rem); }
+h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 8.6vw, 7.4rem);
+  font-stretch: 68%;
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: -.015em;
+}
+.cargo {
+  margin: 1rem 0 0;
+  font-size: clamp(1.25rem, 2.6vw, 1.9rem);
+  font-stretch: 88%;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.contato {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+}
+.pdf { font-weight: 700; }
+
+/* Linha do tempo: cada barra se posiciona em meses desde janeiro de 2023. */
+.gantt { position: relative; margin-top: clamp(2rem, 5vw, 3.5rem); }
+.escala, .trilha, .hoje { margin-left: var(--coluna); }
+.escala {
+  position: relative;
+  height: 1.6rem;
+  border-bottom: 2px solid var(--tinta);
+  font-weight: 700;
+}
+.escala span { position: absolute; left: calc(var(--s) / var(--total) * 100%); }
+.linhas { margin: 0; padding: 0; list-style: none; }
+.linhas a {
+  display: grid;
+  grid-template-columns: var(--coluna) 1fr;
+  align-items: center;
+  min-height: 2.5rem;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--fio);
+}
+.linhas a:hover .rotulo { text-decoration: underline; }
+.rotulo { padding-right: 1rem; font-size: .9375rem; font-stretch: 90%; line-height: 1.2; }
+.trilha { position: relative; display: block; height: 1.25rem; margin-left: 0; }
+.barra {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--s) / var(--total) * 100%);
+  width: calc((var(--e) - var(--s)) / var(--total) * 100%);
+  min-width: 6px;
+  transform-origin: left;
+  animation: desenhar .8s cubic-bezier(.2, .7, .2, 1) both;
+}
+.barra.aberta { width: calc((var(--hoje) - var(--s)) / var(--total) * 100%); }
+.trabalho { background: var(--cobalto); }
+.estudo { background: var(--verde); }
+.proprio { background: var(--ambar); }
+.hoje {
+  position: absolute;
+  top: 0;
+  bottom: 2.1rem;
+  left: clamp(1rem, 4vw, 3rem);
+  right: clamp(1rem, 4vw, 3rem);
+  pointer-events: none;
+}
+.hoje span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--hoje) / var(--total) * 100%);
+  border-left: 2px dashed var(--tinta);
+  padding-left: .3rem;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+}
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  margin: .6rem 0 0 var(--coluna);
+  padding: 0;
+  list-style: none;
+  font-size: .875rem;
+  color: var(--suave);
+}
+.legenda li::before {
+  content: "";
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  margin-right: .4em;
+}
+.l-trabalho::before { background: var(--cobalto); }
+.l-estudo::before { background: var(--verde); }
+.l-proprio::before { background: var(--ambar); }
+@keyframes desenhar { from { transform: scaleX(0); } }
+
+main { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.bloco {
+  display: grid;
+  grid-template-columns: var(--coluna) minmax(0, 46rem);
+  padding-block: 2rem;
+  border-top: 2px solid var(--tinta);
+}
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.resumo { margin: 0; font-size: 1.25rem; line-height: 1.45; }
+article { scroll-margin-top: 1rem; }
+article + article { margin-top: 2.25rem; }
+h3 { margin: 0; font-size: 1.1875rem; font-weight: 700; line-height: 1.25; }
+h3.sub { margin-top: 2.25rem; }
+.data { margin: .15rem 0 .6rem; color: var(--suave); font-size: .9375rem; }
+p { margin: 0 0 .6rem; }
+article ul { margin: 0; padding-left: 1.15rem; }
+article li + li { margin-top: .3rem; }
+.com-foto { display: grid; grid-template-columns: 1fr 15rem; gap: 1.5rem; align-items: start; }
+.com-foto img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.competencias { margin: 0; }
+.competencias dt { font-weight: 700; }
+.competencias dd { margin: 0 0 .8rem; }
+footer { padding-block: 1.5rem 3rem; border-top: 0; color: var(--suave); font-size: .9375rem; }
+
+@media (max-width: 760px) {
+  :root { --coluna: 0rem; }
+  .linhas a { display: block; padding-block: .5rem; }
+  .rotulo { display: block; padding: 0 0 .3rem; }
+  .bloco { display: block; }
+  .com-foto { grid-template-columns: 1fr; }
+  .hoje { bottom: 2.6rem; }
+  .hoje span { padding-left: .15rem; font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .barra { animation: none; }
+}
+@media print {
+  :root { --coluna: 9.5rem; }
+  @page { size: A4; margin: 14mm 15mm; }
+  body { background: #fff; font-size: 10.5pt; line-height: 1.38; }
+  .sem-impressao, .gantt, .com-foto img { display: none; }
+  .topo, main { max-width: none; padding: 0; }
+  h1 { font-size: 27pt; }
+  .cargo { font-size: 13pt; margin-top: .3rem; }
+  .contato { font-size: 9.5pt; margin-top: .5rem; }
+  main { margin-top: .9rem; }
+  a { color: inherit; text-decoration: none; }
+  .bloco { padding-block: .55rem; border-top-width: 1.5px; grid-template-columns: var(--coluna) minmax(0, 1fr); }
+  h2 { font-size: 13pt; }
+  h3 { font-size: 11pt; break-after: avoid; }
+  .resumo { font-size: 10.5pt; line-height: 1.38; }
+  article { break-inside: avoid; }
+  article + article { margin-top: .7rem; }
+  h3.sub { margin-top: .7rem; }
+  .com-foto { display: block; }
+  .data { font-size: 9.5pt; margin-bottom: .2rem; }
+  p { margin-bottom: .25rem; }
+  .competencias dd { margin-bottom: .25rem; }
+}
