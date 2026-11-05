@@ -1,170 +1,172 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vinicius Coutinho, analista de projetos</title>
-<meta name="description" content="Analista de projetos em São Paulo. Levanto requisitos, organizo entregas e também construo software: SistemaPDV, servidor próprio e automações com IA.">
+<meta name="description" content="Analista de projetos que fala a língua do cliente e a do código. Uma caminhada em pixel art da pizzaria da família até o meu próprio servidor.">
 <meta property="og:title" content="Vinicius Coutinho, analista de projetos">
-<meta property="og:description" content="Entre o cliente e o time de desenvolvimento, com experiência prática em software, AWS e IA.">
+<meta property="og:description" content="Da pizzaria da família ao meu próprio servidor: role a página e caminhe comigo.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://vcoutinho.dev">
+<meta name="theme-color" content="#15173f">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.className = 'js';</script>
 </head>
 <body>
-<header class="topo">
-  <h1>Vinicius de Oliveira Coutinho</h1>
-  <p class="cargo">Analista de projetos que também constrói o software.</p>
-  <ul class="contato">
-    <li><a href="mailto:viniciusoliveiracoutinho@gmail.com">viniciusoliveiracoutinho@gmail.com</a></li>
-    <li><a href="tel:+5511992062423">+55 11 99206-2423</a></li>
-    <li>Barueri, SP</li>
-    <li><a href="https://linkedin.com/in/vinicius-de-oliveira-coutinho">linkedin.com/in/vinicius-de-oliveira-coutinho</a></li>
-    <li><a href="https://github.com/ViniOC">github.com/ViniOC</a></li>
-    <li class="sem-impressao"><a class="pdf" href="curriculo-vinicius-coutinho.pdf" download>Baixar currículo em PDF</a></li>
+<a class="pular" href="#projetos">Pular a caminhada</a>
+
+<nav class="topo" aria-label="Principal">
+  <a class="marca" href="#inicio" aria-label="Início"><span class="fatia" data-icone="pizza" aria-hidden="true"></span>Vinicius</a>
+  <ul>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#contato">Contato</a></li>
   </ul>
-</header>
+  <a class="botao" href="curriculo-vinicius-coutinho.pdf" download>Baixar currículo</a>
+</nav>
 
-<section class="gantt" aria-label="Linha do tempo de trabalho, estudo e projetos">
-  <div class="escala" aria-hidden="true">
-    <span style="--s:0">2023</span><span style="--s:12">2024</span><span style="--s:24">2025</span><span style="--s:36">2026</span>
-  </div>
-  <ol class="linhas">
-    <li><a href="#pizzaria"><span class="rotulo">Pizzaria Mix Central</span><span class="trilha"><span class="barra trabalho" style="--s:6;--e:32"></span></span></a></li>
-    <li><a href="#fiap"><span class="rotulo">Graduação em ADS, FIAP</span><span class="trilha"><span class="barra estudo" style="--s:12;--e:36"></span></span></a></li>
-    <li><a href="#mips"><span class="rotulo">Técnico de informática, Mips</span><span class="trilha"><span class="barra trabalho" style="--s:32;--e:38"></span></span></a></li>
-    <li><a href="#orbitus"><span class="rotulo">Analista de projetos, Orbitus</span><span class="trilha"><span class="barra trabalho aberta" style="--s:38"></span></span></a></li>
-    <li><a href="#pdv"><span class="rotulo">SistemaPDV, produto próprio</span><span class="trilha"><span class="barra proprio aberta" style="--s:39.8"></span></span></a></li>
-    <li><a href="#relogio"><span class="rotulo">RERelogio, firmware</span><span class="trilha"><span class="barra proprio" style="--s:45.9;--e:46.1"></span></span></a></li>
-    <li><a href="#servidor"><span class="rotulo">Servidor próprio</span><span class="trilha"><span class="barra proprio aberta" style="--s:46"></span></span></a></li>
-  </ol>
-  <div class="hoje" aria-hidden="true"><span>hoje</span></div>
-  <ul class="legenda" aria-hidden="true">
-    <li class="l-trabalho">Trabalho</li><li class="l-estudo">Estudo</li><li class="l-proprio">Projetos próprios</li>
-  </ul>
-</section>
+<main id="inicio">
+  <section class="palco" id="palco">
+    <div class="cena">
+      <canvas id="mundo" aria-hidden="true"></canvas>
 
-<main>
-<section class="bloco">
-  <h2>Resumo</h2>
-  <div class="corpo">
-    <p class="resumo">Trabalho entre o cliente e o time de desenvolvimento: levanto requisitos, transformo pedidos em escopo e acompanho até a entrega. Como também programo, consigo discutir custo, prazo e risco técnico com quem decide e com quem constrói. Fora do trabalho, criei um sistema de PDV que uma pizzaria usa de verdade e mantenho meu próprio servidor.</p>
-  </div>
-</section>
+      <header class="capa" id="capa">
+        <h1><span>Vinicius</span> <span>Coutinho</span></h1>
+        <p>Analista de projetos que fala a língua do cliente e a do código.</p>
+        <p class="dica" aria-hidden="true">Role para caminhar comigo</p>
+      </header>
 
-<section class="bloco">
-  <h2>Experiência</h2>
-  <div class="corpo">
-    <article id="orbitus">
-      <h3>Analista de projetos, Orbitus Tecnologia</h3>
-      <p class="data">Fevereiro de 2026 até hoje, São Paulo</p>
+      <article class="parada" data-parada="0">
+        <p class="quando">Gerente na Pizzaria Mix Central, 2023 a 2025</p>
+        <h2>Antes dos projetos, liderei uma operação.</h2>
+        <p>Ajudei a comandar a pizzaria da família com senso de dono: contratei e desliguei pessoas e criei um report diário da cozinha, em uma lousa. Com ele, a falta de condimentos não pegava mais ninguém de surpresa, e o que saiu e o que chegou a cada dia ajudava a controlar gastos e estimar o lucro.</p>
+      </article>
+      <article class="parada" data-parada="1">
+        <p class="quando">FIAP, 2024 a 2025</p>
+        <h2>Fui entender a tecnologia por dentro.</h2>
+        <p>Me formei em Análise e Desenvolvimento de Sistemas. Na FIAP Next, meu grupo ficou em 2º lugar entre 12 finalistas, com uma plataforma de IA para orçamentos de automóveis.</p>
+      </article>
+      <article class="parada" data-parada="2">
+        <p class="quando">Mips Gestão em TI, na Prefeitura de Barueri, 2025 a 2026</p>
+        <h2>Resolvi problema de gente de verdade.</h2>
+        <p>Como técnico de informática, cuidei de suporte em hardware, software, redes e servidores, sempre explicando sem complicar.</p>
+      </article>
+      <article class="parada" data-parada="3">
+        <p class="quando">Orbitus Tecnologia, desde 2026</p>
+        <h2>Hoje, fico entre quem pede e quem constrói.</h2>
+        <p>Como analista de projetos, entendo o que o cliente precisa, transformo em escopo e acompanho até a entrega, junto com o time técnico.</p>
+      </article>
+      <article class="parada fala" data-parada="4">
+        <h2>Quando o expediente acaba, a outra parte começa.</h2>
+      </article>
+      <article class="parada" data-parada="5">
+        <p class="quando">SistemaPDV, desde abril de 2026</p>
+        <h2>Voltei para a pizzaria, agora com um sistema.</h2>
+        <p>Criei um PDV com caixa, cozinha, delivery, cardápio online e atendimento por IA no WhatsApp. A pizzaria da minha família usa de verdade.</p>
+      </article>
+      <article class="parada" data-parada="6">
+        <p class="quando">Servidor próprio e RERelogio, 2026</p>
+        <h2>E montei o lugar onde você está agora.</h2>
+        <p>Esta página vem de um servidor na minha casa. Na mesa, um relógio com firmware meu mostra hora, clima e o céu de verdade.</p>
+      </article>
+
+      <div class="painel" aria-hidden="true">
+        <span id="ano">2023</span>
+        <span class="trilho"><span id="progresso"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="numeros" aria-label="Alguns números">
+    <div class="faixa">
       <ul>
-        <li>Levanto requisitos com clientes corporativos e os transformo em especificações e tickets para o desenvolvimento.</li>
-        <li>Acompanho a implantação de soluções de software, do escopo à entrega, junto com o time técnico.</li>
-        <li>Organizo backlog e documentação e explico aos clientes os trade-offs técnicos e de custo.</li>
+        <li><strong>866</strong> commits no SistemaPDV</li>
+        <li><strong>190</strong> arquivos de teste</li>
+        <li><strong>1</strong> pizzaria usando de verdade</li>
+        <li><strong>30</strong> containers no meu servidor</li>
+        <li><strong>2</strong><span class="ordinal">º</span> lugar na FIAP Next</li>
       </ul>
-    </article>
-    <article id="mips">
-      <h3>Técnico de informática, Mips Gestão em TI (Prefeitura de Barueri)</h3>
-      <p class="data">Setembro de 2025 a fevereiro de 2026, Barueri</p>
-      <ul>
-        <li>Prestei suporte de nível 2 em hardware, software, redes e servidores.</li>
-        <li>Diagnostiquei falhas técnicas e atendi usuários com foco em comunicação clara.</li>
+      <ul aria-hidden="true">
+        <li><strong>866</strong> commits no SistemaPDV</li>
+        <li><strong>190</strong> arquivos de teste</li>
+        <li><strong>1</strong> pizzaria usando de verdade</li>
+        <li><strong>30</strong> containers no meu servidor</li>
+        <li><strong>2</strong><span class="ordinal">º</span> lugar na FIAP Next</li>
       </ul>
-    </article>
-    <article id="pizzaria">
-      <h3>Pizzaria Mix Central</h3>
-      <p class="data">2023 a 2025, Barueri</p>
-      <ul>
-        <li>Trabalhei na operação da pizzaria da família, lidando com clientes, equipe e a rotina do dia a dia.</li>
-        <li>Essa vivência do negócio deu origem ao SistemaPDV.</li>
-      </ul>
-    </article>
-  </div>
-</section>
+    </div>
+  </section>
 
-<section class="bloco">
-  <h2>Projetos</h2>
-  <div class="corpo">
-    <article id="pdv">
+  <section class="projetos" id="projetos">
+    <h2 class="grande">O que eu construo <em>quando ninguém pediu.</em></h2>
+
+    <article class="cartao inclina-a">
+      <span class="icone" data-icone="caixa" aria-hidden="true"></span>
       <h3>SistemaPDV</h3>
-      <p class="data">Desde abril de 2026, código privado</p>
-      <p>Sistema para pizzarias que reúne frente de caixa, cozinha, delivery, cardápio online e atendimento por IA no WhatsApp. Está em uso real na pizzaria da minha família desde o segundo semestre de 2026. Ainda não tem clientes pagantes.</p>
+      <p class="quando">Desde abril de 2026, código privado</p>
+      <p>Um pedido entra pelo balcão, pelo totem, pela loja online ou pelo WhatsApp e segue o mesmo fluxo de cozinha, entrega e caixa. Está em uso real na pizzaria da minha família e ainda não tem clientes pagantes.</p>
       <ul>
-        <li>Conduzi do levantamento na operação real à implantação, com decisões documentadas e runbook para o horário de pico.</li>
-        <li>Pedidos do balcão, do totem, da loja online e do WhatsApp entram no mesmo fluxo de cozinha, entrega e caixa.</li>
+        <li>Conduzi do levantamento na operação à implantação, com decisões documentadas e runbook para o horário de pico.</li>
         <li>Multi-tenant, com isolamento por loja na API e no banco, usando RLS no Postgres.</li>
-        <li>TypeScript, React, Fastify, Prisma, Supabase e Gemini, com 866 commits e 190 arquivos de teste.</li>
+        <li>TypeScript, React, Fastify, Prisma, Supabase e Gemini.</li>
         <li>Migração em andamento para a AWS com Terraform: Lambda, DynamoDB, ECS Fargate, SQS, Cognito e CloudFront.</li>
         <li>Programo com agentes de IA (Claude Code e Codex) e verifico o resultado com testes e CI.</li>
+        <li>Próximo passo: trazer para o sistema a gestão diária da cozinha, que começou naquela lousa.</li>
       </ul>
     </article>
-    <article id="servidor">
+
+    <article class="cartao inclina-b">
+      <span class="icone" data-icone="servidor" aria-hidden="true"></span>
       <h3>Servidor próprio</h3>
-      <p class="data">Desde novembro de 2026</p>
-      <p>Servidor Debian em casa, com fotos, documentos e arquivos sob meu controle. Esta página roda nele, publicada por um túnel da Cloudflare, sem portas abertas no roteador.</p>
+      <p class="quando">Desde novembro de 2026</p>
+      <p>Um servidor Debian em casa, com fotos, documentos e arquivos sob meu controle. Sem nenhuma porta aberta no roteador.</p>
       <ul>
         <li>Cerca de 30 containers Docker, incluindo Nextcloud, Immich e Paperless, com acesso privado por Tailscale e HTTPS automático com Caddy.</li>
-        <li>Observabilidade com Prometheus, Grafana e Loki, e alertas de indisponibilidade no Telegram pelo Uptime Kuma.</li>
-        <li>Duas VMs KVM isoladas por firewall: uma com o runner de CI do SistemaPDV e outra com o Coolify, que hospeda esta página.</li>
-        <li>Snapshots diários dos dados com btrfs e DNS próprio com bloqueio de anúncios pelo AdGuard Home.</li>
+        <li>Observabilidade com Prometheus, Grafana e Loki, e alertas de indisponibilidade no Telegram.</li>
+        <li>Duas VMs KVM isoladas por firewall: uma com o runner de CI e outra com o Coolify, que publica este site por um túnel da Cloudflare.</li>
       </ul>
     </article>
-    <article id="relogio" class="com-foto">
+
+    <article class="cartao inclina-c com-imagem">
       <div>
+        <span class="icone" data-icone="relogio" aria-hidden="true"></span>
         <h3><a href="https://github.com/ViniOC/RERelogio">RERelogio</a></h3>
-        <p class="data">Outubro de 2026, código aberto</p>
-        <p>Firmware próprio em C para um relógio de mesa com ESP8266. Mostra hora, clima e meu limite de uso do Claude, em pixel-art que muda com o nascer e o pôr do sol reais. Descobre sozinho a localização e o fuso, sem chave de API.</p>
+        <p class="quando">Outubro de 2026, código aberto</p>
+        <p>Firmware próprio em C para um relógio de mesa com ESP8266. Mostra hora, clima e meu limite de uso do Claude, em pixel art que muda com o nascer e o pôr do sol reais.</p>
       </div>
-      <img src="assets/relogio.png" alt="Os quatro temas do relógio em pixel-art: noite, dia, minimalista e pôr do sol" loading="lazy">
+      <img src="assets/relogio.png" alt="Os quatro temas do relógio em pixel art: noite, dia, minimalista e pôr do sol" width="984" height="984" loading="lazy">
     </article>
-  </div>
-</section>
+  </section>
 
-<section class="bloco">
-  <h2>Competências</h2>
-  <div class="corpo">
-    <dl class="competencias">
-      <dt>Projetos</dt><dd>Levantamento de requisitos, definição de escopo, backlog, documentação, comunicação com clientes, ClickUp, Notion, Google Docs</dd>
-      <dt>Desenvolvimento</dt><dd>TypeScript, JavaScript, React, Node.js, Java, Spring Boot, Python, SQL</dd>
-      <dt>Bancos de dados</dt><dd>PostgreSQL, Oracle, PL/SQL, MySQL, MongoDB, Prisma</dd>
-      <dt>Infraestrutura</dt><dd>AWS, Microsoft Azure, Terraform, Docker, Linux, KVM, GitHub Actions, Prometheus, Grafana, Loki</dd>
-      <dt>IA</dt><dd>Integração de modelos em produto, Gemini, Claude Code, Codex</dd>
+  <section class="saber" aria-labelledby="saber-titulo">
+    <h2 class="grande" id="saber-titulo">Com o que eu trabalho.</h2>
+    <dl>
+      <div><dt><span class="icone" data-icone="prancheta" aria-hidden="true"></span>Projetos e gestão</dt><dd>Requisitos, escopo, backlog, documentação, comunicação com clientes, melhoria de processos, gestão de pessoas, senso de dono, ClickUp, Notion</dd></div>
+      <div><dt><span class="icone" data-icone="codigo" aria-hidden="true"></span>Desenvolvimento</dt><dd>TypeScript, JavaScript, React, Node.js, Java, Spring Boot, Python, SQL</dd></div>
+      <div><dt><span class="icone" data-icone="banco" aria-hidden="true"></span>Bancos de dados</dt><dd>PostgreSQL, Oracle, PL/SQL, MySQL, MongoDB, Prisma</dd></div>
+      <div><dt><span class="icone" data-icone="nuvem" aria-hidden="true"></span>Infraestrutura</dt><dd>AWS, Microsoft Azure, Terraform, Docker, Linux, KVM, GitHub Actions, Prometheus, Grafana, Loki</dd></div>
+      <div><dt><span class="icone" data-icone="faisca" aria-hidden="true"></span>IA</dt><dd>Integração de modelos em produto, Gemini, Claude Code, Codex</dd></div>
+      <div><dt><span class="icone" data-icone="balao" aria-hidden="true"></span>Idiomas</dt><dd>Inglês avançado, espanhol básico</dd></div>
     </dl>
-  </div>
-</section>
+  </section>
 
-<section class="bloco">
-  <h2>Formação</h2>
-  <div class="corpo">
-    <article id="fiap">
-      <h3>Análise e Desenvolvimento de Sistemas, FIAP</h3>
-      <p class="data">2024 a 2025, São Paulo</p>
-      <p>2º lugar entre 12 grupos finalistas na competição FIAP Next, com uma plataforma de IA para orçamentos automatizados de automóveis, em Java com Spring Boot, JavaScript e Oracle.</p>
-    </article>
-    <h3 class="sub">Idiomas</h3>
-    <p>Inglês avançado. Espanhol básico.</p>
-  </div>
-</section>
+  <section class="contato" id="contato">
+    <span class="icone retrato" data-icone="eu" aria-hidden="true"></span>
+    <h2>Vamos conversar?</h2>
+    <p><a class="email" href="mailto:viniciusoliveiracoutinho@gmail.com">viniciusoliveiracoutinho@gmail.com</a></p>
+    <ul>
+      <li><a href="tel:+5511992062423">+55 11 99206-2423</a></li>
+      <li><a href="https://linkedin.com/in/vinicius-de-oliveira-coutinho">LinkedIn</a></li>
+      <li><a href="https://github.com/ViniOC">GitHub</a></li>
+      <li><a href="curriculo.html">Currículo em texto</a></li>
+    </ul>
+    <a class="botao grande-botao" href="curriculo-vinicius-coutinho.pdf" download>Baixar currículo em PDF</a>
+    <p class="rodape">Barueri, SP. Desenhado em pixels, direto no código, e servido da minha casa. <a href="https://github.com/ViniOC/curriculo">Ver o código</a>.</p>
+  </section>
 </main>
-
-<footer class="sem-impressao">
-  <p>Código desta página no <a href="https://github.com/ViniOC/curriculo">GitHub</a>.</p>
-</footer>
-
-<script>
-// Mantém a marca de hoje e as barras abertas no mês atual, sem depender de rebuild.
-(function () {
-  var agora = new Date();
-  var hoje = (agora.getFullYear() - 2023) * 12 + agora.getMonth() + agora.getDate() / 31;
-  var raiz = document.documentElement.style;
-  raiz.setProperty('--hoje', hoje.toFixed(2));
-  raiz.setProperty('--total', Math.ceil(hoje + 2));
-})();
-</script>
+<script src="site.js"></script>
 </body>
 </html>
