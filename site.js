@@ -5,6 +5,7 @@
   // Ícones em pixel: cada letra é uma cor da paleta, e ponto é transparente.
   var PALETA = { a: '#a8503f', x: '#1b1b3a', s: '#ecc0a0', h: '#2a1c17', m: '#4a2f22', l: '#f4f8fa', k: '#1b1b3a', r: '#e8412c', y: '#ffc531', c: '#fff4d6', o: '#d9822b', b: '#6fc3ef', g: '#46b978', w: '#ffffff', p: '#ff7ac6', n: '#4a4f8f' };
   var ICONES = {
+    eu: ['....hhhhhh....', '..hhhhhhhhhh..', '..hhhhsshhhh..', '..hssssssssh..', '.sxxxxssxxxxs.', '.sxllxxxxllxs.', '.sxlkxssxklxs.', '.sxxxxssxxxxs.', '..ssssssssss..', '..ssssssssss..', '..sssaaaasss..', '...ssssssss...', '.....ssss.....', '..wwwwccwwww..'],
     pizza: ['..kkkkkkkkkk..', '.kyyyyyyyyyyk.', '.kooooooooook.', '..kyyryyyyyk..', '..kyyyyyryyk..', '...kyryyyyk...', '...kyyyyyyk...', '....kyyryk....', '....kyyyyk....', '.....kyyk.....', '.....kyyk.....', '......kk......'],
     caixa: ['..kkkkkkkkkk..', '..kbbbbbbbbk..', '..kbwwbbbbbk..', '..kbbbbbwbbk..', '..kkkkkkkkkk..', '......kk......', '.kkkkkkkkkkkk.', '.kcrcrcrcrcck.', '.kccccccccccK.', '.kcycycycycck.', '.kkkkkkkkkkkk.', '..kk......kk..'],
     servidor: ['.kkkkkkkkkkkk.', '.knnnnnnnngnk.', '.knwwwwnnnrnk.', '.kkkkkkkkkkkk.', '.knnnnnnnngnk.', '.knwwwwnnngnk.', '.kkkkkkkkkkkk.', '.knnnnnnnnynk.', '.knwwwwnnngnk.', '.kkkkkkkkkkkk.', '...kk....kk...', '..kkkk..kkkk..'],
@@ -91,184 +92,19 @@
   for (var n = 0; n < 22; n++) nuvens.push({ x: rnd() * 1300, y: 12 + rnd() * 60, w: 18 + rnd() * 30 });
   for (var c = 0, cx = 0; cx < 1800; c++) { var cw = 16 + rnd() * 26 | 0; cidade.push({ x: cx, w: cw, h: 22 + rnd() * 46 | 0, j: rnd() }); cx += cw + (rnd() * 6 | 0); }
 
-  // Personagem de corpo inteiro: o busto é o avatar do app Financeiro e o corpo foi desenhado em
-  // alta resolução continuando a camisa; o conjunto foi reduzido de uma vez para pixel art. Mesmos
-  // dados em ViniOC/assets/gerar.py; mudou aqui, mude lá. Cada pixel vale ESCALA bloco da cena.
-  var PELE = {"a": "#2a1812", "b": "#2d2326", "c": "#2a1811", "d": "#21130d", "e": "#4b3932", "f": "#2a1710", "g": "#2e1b13", "h": "#3b2014", "i": "#42271b", "j": "#9d725c", "k": "#794832", "l": "#e4875c", "m": "#fdab7c", "n": "#e1a17d", "o": "#000000", "p": "#3c4570", "q": "#e5cebf", "r": "#f2b28a", "s": "#f1dbcc", "t": "#fcece0", "u": "#f4e1d4", "v": "#fae9dc", "w": "#fbecdf", "x": "#eddccf", "y": "#fbebde", "z": "#313552", "A": "#343e6d", "B": "#343e6e"};
-  var CORPO = [
-    '.............................................................',
-    '...........................aaaaaaaa..........................',
-    '..........................abbcdcbbba.........................',
-    '.......................aaaefghiihgcbaa.......................',
-    '......................addghiiiehhiicddaa.....................',
-    '...................aaadgiiigiigiiihfiidbaaa..................',
-    '..................adgdhihgcdgifdgiihdiifbbba.................',
-    '..................agghfdfcffdghhddhigfidhdiaa................',
-    '.................aacghgddhgggddcgddhhdidhihbca...............',
-    '................abbgghhihhhffggfdddfgdgdhihgjea..............',
-    '................adhhddfhhhhhiifffddddddfhhhgbha..............',
-    '................adfghfdddfhhhiklljlkihdffgfgifa..............',
-    '...............adhfffddkkkgijlllmmmljlidfghigcea.............',
-    '...............adhffdgjljlllllmmmmmmlnkiidgggdjca............',
-    '..............abgfghgklmmmmmmmmmmmmmnkkllifhhicea............',
-    '..............abdghhijmmmmmmmmmmmmmmmmmmmjhdffda.............',
-    '..............adhghfenmmmmmmmmmmmmmmmmmmmlkdfgda.............',
-    '..............adfgffjmmkfgikjmmmmmmmmmmmmmjhgfda.............',
-    '..............abdfdkmnegiiihfilmmmmmmmmmmmnidgba.............',
-    '..............aeddgljkjjjkkkghjmmmmmnnmmmmlifha..............',
-    '..............aedddkkjlllllljkjmmmnkgffhknmggfa..............',
-    '..............ajniemjljkddiklliiejkihfhihkmdgda..............',
-    '.............aelljkmjlkkkoddijkmlkklllljkhjddba..............',
-    '.............aklllkmjllllljkkjkmmjkkkjjlljhdda...............',
-    '.............akmlllmnklllllllklmmkeioeoejlkdda...............',
-    '.............akmlnmmmlklmmmljjlmmkjjkiejelkoba...............',
-    '.............akmllmmmmnjkkkkjllmmljlllllllejlea..............',
-    '.............abmmlmmmmmmmmlllmmmmlklmmllllillea..............',
-    '..............ajlkmmmmmmmlmlllmmmllkkjllljjllea..............',
-    '...............ademmmmnkkjljjkllllllmljkjmklmba..............',
-    '................aemmmmefiikkiikkikllmmmmmmjllpa..............',
-    '................aemmmmkkdkjjjklkiijllmmmmnlmea...............',
-    '................aemmmmlljjqqrllljkkiilmmmjjka................',
-    '.................akmmmmmmllsttturlkhgimmmjba.................',
-    '.................aenmmmmmmlllrqsqjijkkmmnea..................',
-    '..................aemmmmmmmmllllllmmlmmmjea..................',
-    '..................aekmmmmmmmllmmmmmmmmmnea...................',
-    '...................abjmmmmmmljlmmmmmmmnea....................',
-    '..................apdkkmmmmmmmmmmmmmmlba.....................',
-    '.................apjjklikllnmmmmmmmnkda......................',
-    '.................aeqjkmliekjlllllkkhjqba.....................',
-    '................aaesjjmmlkihikkkhijkjqjbaa...................',
-    '..............aabenvqjlmmllkkkiekllkjrqekbaa.................',
-    '............aaokjjsvujjmmllllllllllkjqqnjjedaa...............',
-    '...........abdqqvnuvvqelmmlllllllllknqqqjqnneea..............',
-    '...........ajqvvqnwvvvqinmmllllllljjquqqnqqqqjba.............',
-    '...........avuvsqnvvvvvqklmmlllllljqsvxqqqqqqsxea............',
-    '...........auxsvvnvvvvvvnkjlllllljjsvvvuvjqqsssska...........',
-    '........aaaasvvvvnvvvvqnqqkjlllllkqxnqwvvnqquvusqaaaa........',
-    '.......acffjuvvwvnvwqnnnjvqjjmmmkqvqnnjxvqnuvvvuqccffa.......',
-    '......afknquxuwvvqnnnqqrnnuxjlmjrvqnqqrnnnqvvvvqvuqnea.......',
-    '......aixttvuquvvvsqqqqsqrjnxkjevqjqqqqqqsvvvvusvtttqia......',
-    '.....acqtttwvssvvvwwvusvsqqqqjeqnnqqqssuvvwwvvquyttttnfa.....',
-    '....afjttttvvsquvvvvwvvvvssqqjqjjqqssvvvvvtvvvqvvtttttjfa....',
-    '....aevttttwvsqqvvvwtwttvvvxqnqnqsuuvvvvvvwvvsqvvtttttuea....',
-    '...afntttttwvvqqvvvwyttttvvvqqqqxsvvvvvvvtvvvqqvvttttttjfa...',
-    '...acqttttttvvsquvywtwtwtvvvqqqqusvvvvvvvvvvvsqvvttttttnca...',
-    '...afqttttttvvuqqyvywtwvvvvvqqvvuqvvvvvvyvyvxqqvvttttttnfa...',
-    '...acqtttsvuuvvqqyvvvvyyvyvvqqvvvqvvvvyvvvvvsqsvxtvstttqca...',
-    '...afqttvsvuquvqqsvvyyyyvvuuqqvvvqvvvvvvvvvvsquustvsvttqfa...',
-    '...afxttvsvuqqvqqqvvvyyvvvusqqvvvsvvvvvvvvvvsqvqqtvsvttqca...',
-    '...afxttvstjjuvuuuttytttttvuuuuvvvtyyvyyyvxxsqxsjntsvttqfa...',
-    '...actttvstjjtttttttttttttttttuvtttttttttusssssseqtsvttxfa...',
-    '...agtttvstnktttttttttttttttttuvtttttttttusssssseqtsvttuca...',
-    '...aitttvstqetttttttttttttttttuvtttttttttussssssgutsvtttca...',
-    '...aitttustxhttttttttttttttttyvvtttttttttusssssqhttsutttga...',
-    '...aetttusttguttttttttttttttttvvtttttttttusssssqettsutttia...',
-    '...aetttustteqttttttttttttttttuvtttttttttusssssnkttsutttia...',
-    '...aetttusttknttttttttttttttttuvtttttttttusssssjjttsutttea...',
-    '...aeqqqqxttjnttttttttttttttttuvtttttttttusssssjjttsqqqqea...',
-    '..aceeihcccigjttttttttttttttttvvtttttttttusssssjgiccchieefa..',
-    '..acnssssqqkfjtttttttttttttttyvvtttttttttussssskfjqqssssjfa..',
-    '..acjqqqsssjckttttttttttttttttuvtttttttttssssssecjsssqqqjfa..',
-    '...afccccgihcettttttttttttttttuvtttttttttssssssifhigccccca...',
-    '...afkkkkkkgagttttttttttttttttuvtttttttttsssssqfagkkkkkkfa...',
-    '...aflmmmmliafxtttttttttttttttuvtttttttttsssssqfailmmmmjfa...',
-    '...acjmmmmliafqtttttttttttttttvvtttttttttsssssncailmmmmjfa...',
-    '...afjmmmmlgacnttttttttttttttyvvtttttttttsssssjcaglmmmmjfa...',
-    '...afjmmmmlcafnvvvvvvvvvvvvvvvuuvvvvvvvvvsssssjfaflmmmmkfa...',
-    '...acjmmmmlcafqsssssssssssssssssssssssssssssssncaflmmmmka....',
-    '...afkmmmmlcaaqsssssssssssssssssssssssssssssssnaaflmmmmka....',
-    '....akmmmmlcaaeeeeeeeeeeeeeehekkheeeeeeeeeeeeeiaaflmmmmka....',
-    '....akmmmmlfaaciiiiiiiiiiiiigllliiiiiiiiiiiiiicaaflmmmmea....',
-    '....aikggeja.aciiiiiiiiiiiiigllliiiiiiiiiiiiiicaacjecgkia....'
-  ];
+  // Personagem: cada letra é uma cor; cabelo, pele, camisa, calça e tênis.
+  var CORPO = ['...hhhhhh...', '..hhhhhhhh..', '..hhsshhhh..', '..hssssssh..', '..gggssggg..', '..gllggllg..', '..glkssklg..', '..gggssggg..', '..ssssssss..', '..ssssssss..', '..sssaasss..', '...ssssss...', '....ssss....', '..wwcwwcww..', '.wwwwccwwww.', '.wcwwccwwcw.', '.scwwccwwcs.', '...wwccww...', '...dddddd...'];
   var PERNAS = [
-    [
-      '....aijmmjifaafccccccccccccccieegcccccccccccccfaafilmmjha....',
-      '...aclmmmmnga.agzzzzzzzzzzzzzcagzzzzzzzzzzzzzca.ahnmmmmlfa...',
-      '...aemmmmmmka.abpAAAAAAAAAAAAbabpAAAAAAAAAAAAbaackmmmmmmea...',
-      '...aemmmmmmka.abpAAAAAzAAAAAAbabpAAAAAzAAAAAAbaackmmmmmmea...',
-      '...aclmmmmnga.abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba.ahnmmmmlfa...',
-      '....aijmmjia..abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba.acilmmjha....',
-      '.....afffca...abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba..aacfcca.....',
-      '......aaaa....abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba....aaaa......',
-      '..............abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba..............',
-      '..............abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba..............',
-      '..............abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba..............',
-      '..............abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba..............',
-      '..............abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba..............',
-      '..............abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba..............',
-      '..............abpAAAAAzAAAAAAbabpAAAAAzAAAAAAba..............',
-      '.............aabpAAAAAzAAAAAAbabpAAAAAzAAAAAAbaa.............',
-      '............acfcbbbbbbbbbbbbbcacbbbbbbbbbbbbbcfca............',
-      '...........agiiiiiiiiiiiiiiiigffiiiiiiiiiiiiiiihca...........',
-      '..........achiiiiiiiiiiiiiiiihcciiiiiiiiiiiiiiiiga...........',
-      '..........acghhhhhhhhhhhhhhhhhcchhhhhhhhhhhhhhhhga...........',
-      '...........achhhhhhhhhhhhhhhhgfchhhhhhhhhhhhhhhhca...........',
-      '............acccccccccccccccccaafccccccccccccccfa............',
-      '.............aaaaaaaaaaaaaaaaa..aaaaaaaaaaaaaaaa.............',
-      '.............................................................'
-    ],
-    [
-      '....aijmmjifaafccccccccccccccieegccccccccccccccaafilmmjha....',
-      '...aclmmmmngaafbzzzzzzzzzzzzbfafbzzzzzzzzzzzzbfaahnmmmmlfa...',
-      '...aemmmmmmkaagppAAAAAAAAAAAca.apBAAAAAAAAAAAAcackmmmmmmea...',
-      '...aemmmmmmkafzpAAAAAAzAAAAbfa.azpAAAAzAAAAAAAzcckmmmmmmea...',
-      '...aclmmmmngcbpBAAAAAzAAAAzca...azpAAAAzAAAAAAAbfhnmmmmlfa...',
-      '....aijmmjifcApAAAAAzAAAAAba....acpBAAAAzAAAAAAzffilmmjha....',
-      '.....afffcacbpAAAAAAzAAAAzca.....abpAAAAzAAAAAAAbaacfcca.....',
-      '......aaaaacpBAAAAAzAAAAAba.......azpAAAAzAAAAAAzcaaaaa......',
-      '.........afzpAAAAAzAAAAAzca.......acpBAAAAzAAAAAAbfa.........',
-      '.........abpAAAAAzAAAAAAca.........abpAAAAzAAAAAAzca.........',
-      '........acpBAAAAAzAAAAAzfa.........afzpAAAAzAAAAAAbfa........',
-      '........azpAAAAAzAAAAAAca...........acpBAAAAzAAAAAAca........',
-      '.......abpAAAAAzAAAAAAbca...........aczpAAAAAAAAAAAzca.......',
-      '.......apBAAAAAzAAAAAzca.............acApAAAAzAAAAAAga.......',
-      '......aApAAAAAzAAAAAAbfa.............afbppAAAAzAAAAAzfa......',
-      '.....aczAAAAAzAAAAAAzca...............afzpAAAAAzAAAAAbaaa....',
-      '.....afgbbbbbbbbbbbbca.................acbbbbbbbbbbbbcffca...',
-      '....aciiiiiiiiiiiiiicfa................afiiiiiiiiiiiiiiiica..',
-      '....aciiiiiiiiiiiiiihca................aciiiiiiiiiiiiiiiigca.',
-      '....achhhhhhhhhhhhhhhca................achhhhhhhhhhhhhhhhgfa.',
-      '....achhhhhhhhhhhhhhgfa................afghhhhhhhhhhhhhhhca..',
-      '.....accccccccccccccfa..................afcccccccccccccccfa..',
-      '......aaaaaaaaaaaaaaa....................aaaaaaaaaaaaaaaaa...',
-      '.............................................................'
-    ],
-    [
-      '....aijmmjifaafccccccccccccccieegccccccccccccccaafilmmjha....',
-      '...aclmmmmnga.afbzzzzzzzzzzzzbfbzzzzzzzzzzzzbfa.ahnmmmmlfa...',
-      '...aemmmmmmka.acpAAAAAAAAAAAAzczpAAAAAAAAAAAzfaackmmmmmmea...',
-      '...aemmmmmmka.acpBAAAAzAAAAAAzcApAAAAAzAAAAAzcaackmmmmmmea...',
-      '...aclmmmmnga..azpAAAAzAAAAAAAcpBAAAAAzAAAAAba..ahnmmmmlfa...',
-      '....aijmmjia...abpAAAAAzAAAAAzbpAAAAAzAAAAAAga..acilmmjha....',
-      '.....afffca....acpAAAAAzAAAAAzzpAAAAAzAAAAAAca...aacfcca.....',
-      '......aaaa.....afpBAAAAzAAAAAbzpAAAAAzAAAAAzfa.....aaaa......',
-      '...............afzpAAAAzAAAAAgpBAAAAAzAAAAAzfa...............',
-      '...............afzpAAAAAzAAAAcpAAAAAzAAAAAAba................',
-      '................abpAAAAAzAAAzbpAAAAAzAAAAAAga................',
-      '................acpBAAAAzAAAzzpAAAAAzAAAAAAca................',
-      '................afApAAAAzAAAbABAAAAAzAAAAAzfa................',
-      '................afzpAAAAAzAAbpAAAAAzAAAAAAzfa................',
-      '................afbpAAAAAzAAbpAAAAAzAAAAAAba.................',
-      '.................abpAAAAAzAzbBAAAAAzAAAAAAga.................',
-      '.................acbbbbbbbbgcbbbbbbbbbbbbbcfaa...............',
-      '.................ahiiiiiiiiigiiiiiiiiiiiiiiihca..............',
-      '................achiiiiiiiihhiiiiiiiiiiiiiiihca..............',
-      '................achhhhhhhhhgghhhhhhhhhhhhhhhhca..............',
-      '................afghhhhhhhhgchhhhhhhhhhhhhhhhca..............',
-      '.................afcccccccccccccccccccccccccca...............',
-      '..................aaaaaaaaaaaaaaaaaaaaaaaaaaa................',
-      '.............................................................'
-    ]
+    ['...dd..dd...', '...dd..dd...', '...dd..dd...', '...tt..tt...'],
+    ['...dd.dd....', '..dd...dd...', '.dd.....dd..', '.tt.....tt..'],
+    ['....dddd....', '....dddd....', '....dd.d....', '....tt.t....']
   ];
-  var ESCALA = .22;
   var FATIA = ['..kkkkkkk..', '.kyyyyyyyk.', '.koooooook.', '..kyryyyk..', '..kyyyryk..', '...kyryk...', '...kyyyk...', '....kyk....', '.....k.....'];
   var CORES = { h: '#2a1c17', s: '#ecc0a0', k: '#1b1b3a', g: '#1b1b3a', l: '#f4f8fa', m: '#4a2f22', a: '#a8503f', w: '#ffffff', c: '#bcc6df', d: '#27305e', t: '#3a2a22', y: '#ffc531', o: '#d9822b', r: '#e8412c' };
-  function sprite(linhas, x, y, inverte, pal, z) {
-    pal = pal || CORES; z = z || 1;
+  function sprite(linhas, x, y, inverte) {
     for (var l = 0; l < linhas.length; l++) for (var i = 0; i < linhas[l].length; i++) {
       var ch = linhas[l][i]; if (ch === '.') continue;
-      R(x + (inverte ? linhas[l].length - 1 - i : i) * z, y + l * z, z, z, pal[ch]);
+      R(inverte ? x + linhas[l].length - 1 - i : x + i, y + l, 1, 1, CORES[ch]);
     }
   }
 
@@ -431,12 +267,12 @@
     var quadro = andando ? [1, 0, 2, 0][(passos / 3.5 | 0) % 4] : 0;
     var ar = pulo > 0 ? Math.sin((1 - pulo / 22) * Math.PI) * 18 : 0;
     var balanco = andando ? -Math.abs(Math.sin(passos / 14 * Math.PI)) * 1.2 : calmo ? 0 : Math.sin(tique / 9) * .5;
-    var alto = (CORPO.length + PERNAS[0].length) * ESCALA, px = charTela - CORPO[0].length * ESCALA / 2, py = solo - alto - ar;
-    R(charTela - 4, solo, 8 - ar / 4, 2, 'rgba(27,27,58,.25)');
-    sprite(CORPO, px, py + balanco, direcao < 0, PELE, ESCALA);
-    sprite(PERNAS[pulo > 0 ? 1 : quadro], px, py + CORPO.length * ESCALA + Math.min(0, balanco) * .3, direcao < 0, PELE, ESCALA);
-    var fy = py - 11 + balanco * .6 + (calmo ? 0 : Math.sin(tique / 7) * 1.6);
-    sprite(FATIA, charTela - 5.5, fy, (tique >> 5) % 2 === 1);
+    var px = charTela - 6, py = solo - 23 - ar;
+    R(px + 2, solo, 8 - ar / 4, 2, 'rgba(27,27,58,.25)');
+    sprite(CORPO, px, py + balanco, direcao < 0);
+    sprite(PERNAS[pulo > 0 ? 1 : quadro], px, py + 19 + Math.min(0, balanco) * .3, direcao < 0);
+    var fy = py - 13 + balanco * .6 + (calmo ? 0 : Math.sin(tique / 7) * 1.6);
+    sprite(FATIA, px + 1, fy, (tique >> 5) % 2 === 1);
     // Abertura: blocos se desfazem e revelam a cena.
     if (cortina.length) {
       var agora = performance.now() - inicioCortina;

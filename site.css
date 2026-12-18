@@ -134,7 +134,7 @@ html.js .cartao.visto { opacity: 1; }
 
 .contato { padding: clamp(5rem, 13vw, 12rem) clamp(1rem, 5vw, 6rem) 2.5rem; text-align: center; }
 .contato h2 { font: italic 400 clamp(3.4rem, 13vw, 13rem)/.9 var(--serifa); letter-spacing: -.035em; }
-.retrato { display: block; width: clamp(5.5rem, 10vw, 8.5rem); height: auto; margin: 0 auto 1.5rem; image-rendering: pixelated; }
+.retrato { display: block; width: clamp(5.5rem, 10vw, 8.5rem); height: auto; margin: 0 auto 1.5rem; }
 .email { display: inline-block; margin-top: 1.6rem; font-size: clamp(1.15rem, 3.4vw, 2.75rem); overflow-wrap: anywhere; color: var(--queijo); }
 .contato ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2rem; margin-top: 1.4rem; font: 400 1.5rem/1.2 var(--pixel); }
 .grande-botao { margin-top: 2.2rem; font: 400 1.75rem/1 var(--pixel); padding: .8rem 1.2rem; box-shadow: 6px 6px 0 var(--queijo); }
